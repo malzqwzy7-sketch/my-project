@@ -1,0 +1,204 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <script src="https://cdn.tailwindcss.com"></script>
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Cairo:wght@200;400;700;900&display=swap');
+        body { font-family: 'Cairo', sans-serif; background: #020617; }
+        .hero-clip { clip-path: polygon(0 0, 100% 0, 100% 90%, 0 100%); }
+        .luxury-glass {
+            background: linear-gradient(135deg, rgba(30, 58, 138, 0.4) 0%, rgba(15, 23, 42, 0.6) 100%);
+            backdrop-filter: blur(30px);
+            border: 1px solid rgba(255, 255, 255, 0.1);
+        }
+        #faculties-section, #login-section, #dashboard-section, #sub-menu, #profile-data, #semesters-view { display: none; }
+        @media print { .no-print { display: none; } #profile-data { display: block !important; color: black; background: white; } }
+    </style>
+</head>
+<body class="min-h-screen p-4">
+
+    <div id="main-content" class="relative w-full max-w-6xl mx-auto p-1 md:p-2 luxury-glass rounded-[40px] shadow-2xl mb-20">
+        <div class="hero-clip bg-[#0f172a] rounded-[35px] p-12 md:p-20 text-center flex flex-col items-center relative overflow-hidden">
+            <div class="absolute -top-20 -left-20 w-80 h-80 bg-orange-500/10 rounded-full blur-[120px]"></div>
+            <h1 class="text-6xl md:text-8xl font-black text-white mb-8 tracking-tighter">
+                جامعة <span class="text-orange-500">بني وليد</span>
+            </h1>
+            <button onclick="document.getElementById('faculties-section').style.display='block'; this.parentElement.parentElement.parentElement.scrollIntoView({behavior:'smooth'});" 
+                    class="group relative px-12 py-5 bg-white text-blue-900 rounded-full font-black text-xl mb-12 hover:scale-105 transition-all shadow-[0_10px_40px_rgba(249,115,22,0.3)]">
+                تصفح الكليات
+            </button>
+            <p class="max-w-xl text-slate-400 text-lg leading-relaxed font-light">
+                صرح أكاديمي رائد، ندمج بين عراقة المعرفة وحداثة الأدوات الرقمية لنصنع لك تجربة تعليمية استثنائية ترتقي بطموحك إلى أبعد الحدود.
+            </p>
+        </div>
+    </div>
+
+    <div id="faculties-section" class="max-w-6xl mx-auto py-10 px-4">
+        <h2 class="text-4xl md:text-5xl font-black text-white text-center mb-16 tracking-tight">
+            كليات <span class="text-orange-500">الجامعة</span>
+        </h2>
+        <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+            <script>
+                const faculties = ["كلية الاقتصاد", "كلية الهندسة", "كلية العلوم", "كلية الزراعة", "كلية القانون", "كلية تقنية المعلومات", "كلية التقنية الطبية", "كلية الشريعة", "كلية التربية"];
+                faculties.forEach(name => {
+                    document.write(`
+                        <div onclick="showLogin('${name}')" class="group luxury-glass p-8 rounded-3xl hover:border-orange-500/50 transition-all duration-500 cursor-pointer text-center">
+                            <h3 class="text-2xl font-bold text-white mb-2 group-hover:text-orange-500 transition-colors">${name}</h3>
+                        </div>
+                    `);
+                });
+            </script>
+        </div>
+    </div>
+
+    <div id="login-section" class="fixed inset-0 z-50 flex items-center justify-center p-4 bg-black/80 backdrop-blur-sm overflow-y-auto">
+        <div id="login-box" class="luxury-glass p-8 md:p-12 rounded-[40px] w-full max-w-md text-center">
+            <h2 id="faculty-title" class="text-3xl font-black text-white mb-6"></h2>
+            <input id="user-id" type="text" placeholder="رقم القيد" class="w-full p-4 mb-4 rounded-xl bg-slate-900 border border-slate-700 text-white outline-none focus:border-orange-500">
+            <input id="user-pass" type="password" placeholder="كلمة السر" class="w-full p-4 mb-8 rounded-xl bg-slate-900 border border-slate-700 text-white outline-none focus:border-orange-500">
+            <button onclick="checkLogin()" class="w-full py-4 bg-orange-500 text-white font-bold rounded-xl hover:bg-orange-600 transition-all">تسجيل الدخول</button>
+            <button onclick="document.getElementById('login-section').style.display='none'" class="mt-4 text-slate-400 hover:text-white">إلغاء</button>
+        </div>
+
+        <div id="dashboard-section" class="luxury-glass p-8 md:p-12 rounded-[40px] w-full max-w-2xl text-center text-white">
+            <div id="dashboard-content">
+                <h2 class="text-2xl font-bold mb-8">مرحباً بك يا <span id="display-name">أحمد</span> في بوابتك الإلكترونية</h2>
+                <button onclick="showProfile()" class="w-full p-4 mb-4 bg-slate-800 rounded-xl hover:bg-slate-700">الملف الشخصي</button>
+                <button onclick="document.getElementById('sub-menu').style.display=(document.getElementById('sub-menu').style.display=='block'?'none':'block')" class="w-full p-4 mb-4 bg-slate-800 rounded-xl hover:bg-slate-700">نتائج الفصول الدراسية</button>
+                <div id="sub-menu" class="space-y-2 mt-2 border-t border-slate-700 pt-4">
+                    <button onclick="loadSemester('خريف 2025')" class="w-full p-2 bg-orange-500/20 text-orange-400 rounded-lg">خريف 2025</button>
+                    <button onclick="loadSemester('ربيع 2026')" class="w-full p-2 bg-orange-500/20 text-orange-400 rounded-lg">ربيع 2026</button>
+                </div>
+                <button onclick="location.reload()" class="mt-8 text-red-400 underline">تسجيل خروج</button>
+            </div>
+
+            <div id="semesters-view" class="text-right">
+                <h2 id="semester-title" class="text-xl font-bold mb-4 text-orange-500"></h2>
+                <div class="overflow-x-auto">
+                    <table class="w-full text-sm text-white border-collapse" id="grades-table">
+                        <thead>
+                            <tr class="bg-slate-800">
+                                <th class="p-2 border border-slate-700">رقم المقرر</th>
+                                <th class="p-2 border border-slate-700">اسم المقرر</th>
+                                <th class="p-2 border border-slate-700">الدرجة</th>
+                                <th class="p-2 border border-slate-700">التقدير</th>
+                            </tr>
+                        </thead>
+                        <tbody id="grades-body"></tbody>
+                    </table>
+                </div>
+                <button onclick="backToDash()" class="w-full mt-4 py-2 bg-slate-700 rounded-lg">رجوع</button>
+            </div>
+
+            <div id="profile-data" class="text-right space-y-4">
+                <h2 class="text-2xl font-bold text-center text-orange-500 mb-6">البيانات الشخصية</h2>
+                <div class="flex justify-center mb-4">
+                    <div class="w-32 h-32 bg-slate-700 rounded-full overflow-hidden border-2 border-orange-500">
+                        <img id="profile-pic" src="https://via.placeholder.com/150" class="w-full h-full object-cover">
+                    </div>
+                </div>
+                <input type="file" id="pic-upload" class="hidden" onchange="previewFile()">
+                <button id="change-pic-btn" onclick="document.getElementById('pic-upload').click()" class="w-full py-2 bg-slate-700 rounded-xl mb-4 text-xs">تغيير الصورة</button>
+                
+                <div class="grid grid-cols-1 gap-3 text-sm">
+                    <label>الاسم: <input id="st-name" class="bg-transparent border-b w-full outline-none"></label>
+                    <label>رقم القيد: <input id="st-id" class="bg-transparent border-b w-full outline-none" readonly></label>
+                    <label>القسم: <input id="st-dept" class="bg-transparent border-b w-full outline-none"></label>
+                    <label>الرقم الأكاديمي: <input id="st-acad-id" class="bg-transparent border-b w-full outline-none"></label>
+                    <label>المشرف الأكاديمي: <input id="st-supervisor" class="bg-transparent border-b w-full outline-none"></label>
+                    <label>رقم الهاتف: <input id="st-phone" class="bg-transparent border-b w-full outline-none"></label>
+                    <label>اسم الأم: <input id="st-mother" class="bg-transparent border-b w-full outline-none"></label>
+                    <label>رقم ورقة العائلة: <input id="st-family-no" class="bg-transparent border-b w-full outline-none"></label>
+                </div>
+                <button id="save-btn" onclick="saveData()" class="w-full mt-4 py-3 bg-green-600 rounded-xl hover:bg-green-700">حفظ البيانات</button>
+                <button onclick="window.print()" class="w-full mt-2 py-3 bg-blue-600 rounded-xl hover:bg-blue-700 no-print">طباعة بطاقة الطالب</button>
+                <button onclick="backToDash()" class="w-full mt-2 py-3 bg-slate-700 rounded-xl hover:bg-slate-600 no-print">عودة</button>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        let currentUser = { id: "000", name: "أحمد", dept: "تقنية المعلومات", acadId: "123456789", supervisor: "د. أحمد", phone: "091xxxxxxx", mother: "مجهول", familyNo: "xxxx" };
+        
+        const data = {
+            "خريف 2025": [
+                {code: "GE103", name: "إحصاء", grade: "32.00", status: "ضعيف جداً"},
+                {code: "GS101", name: "رياضة 1", grade: "67.00", status: "جيد"}
+            ],
+            "ربيع 2026": [
+                {code: "CS201", name: "برمجة", grade: "88.00", status: "ممتاز"},
+                {code: "CS202", name: "قواعد بيانات", grade: "75.00", status: "جيد جداً"}
+            ]
+        };
+
+        function showLogin(facultyName) {
+            document.getElementById('faculty-title').innerText = facultyName;
+            document.getElementById('login-section').style.display = 'flex';
+        }
+
+        function checkLogin() {
+            const id = document.getElementById('user-id').value;
+            if(id) {
+                currentUser.id = id;
+                document.getElementById('login-box').style.display = 'none';
+                document.getElementById('dashboard-section').style.display = 'block';
+                loadProfile();
+            }
+        }
+
+        function loadProfile() {
+            document.getElementById('st-name').value = currentUser.name;
+            document.getElementById('st-id').value = currentUser.id;
+            document.getElementById('st-dept').value = currentUser.dept;
+            document.getElementById('st-acad-id').value = currentUser.acadId;
+            document.getElementById('st-supervisor').value = currentUser.supervisor;
+            document.getElementById('st-phone').value = currentUser.phone;
+            document.getElementById('st-mother').value = currentUser.mother;
+            document.getElementById('st-family-no').value = currentUser.familyNo;
+            document.getElementById('display-name').innerText = currentUser.name;
+        }
+
+        function loadSemester(sem) {
+            const tbody = document.getElementById('grades-body');
+            tbody.innerHTML = '';
+            data[sem].forEach(course => {
+                tbody.innerHTML += `<tr><td class="p-2 border border-slate-700">${course.code}</td><td class="p-2 border border-slate-700">${course.name}</td><td class="p-2 border border-slate-700">${course.grade}</td><td class="p-2 border border-slate-700">${course.status}</td></tr>`;
+            });
+            document.getElementById('semester-title').innerText = "نتائج فصل: " + sem;
+            document.getElementById('dashboard-content').style.display = 'none';
+            document.getElementById('semesters-view').style.display = 'block';
+        }
+
+        function showProfile() {
+            document.getElementById('dashboard-content').style.display = 'none';
+            document.getElementById('profile-data').style.display = 'block';
+        }
+
+        function backToDash() {
+            document.getElementById('dashboard-content').style.display = 'block';
+            document.getElementById('profile-data').style.display = 'none';
+            document.getElementById('semesters-view').style.display = 'none';
+        }
+
+        function saveData() {
+            currentUser.name = document.getElementById('st-name').value;
+            currentUser.dept = document.getElementById('st-dept').value;
+            currentUser.acadId = document.getElementById('st-acad-id').value;
+            currentUser.supervisor = document.getElementById('st-supervisor').value;
+            currentUser.phone = document.getElementById('st-phone').value;
+            currentUser.mother = document.getElementById('st-mother').value;
+            currentUser.familyNo = document.getElementById('st-family-no').value;
+            document.getElementById('display-name').innerText = currentUser.name;
+            alert('تم حفظ البيانات بنجاح!');
+        }
+
+        function previewFile() {
+            const file = document.getElementById('pic-upload').files[0];
+            const reader = new FileReader();
+            reader.onloadend = () => document.getElementById('profile-pic').src = reader.result;
+            if (file) reader.readAsDataURL(file);
+        }
+    </script>
+</body>
+</html>
